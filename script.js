@@ -1,272 +1,155 @@
-// ===================================
-// Abu Assem Crane Rental - JavaScript
-// ===================================
+// أبو عاصم لتأجير الكرينات - يعمل في كل الصفحات
+(function () {
+  'use strict';
+  document.documentElement.classList.add('js');
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-document.addEventListener('DOMContentLoaded', () => {
-
-    // === Preloader ===
-    const preloader = document.getElementById('preloader');
-    window.addEventListener('load', () => {
-        setTimeout(() => {
-            preloader.classList.add('hidden');
-        }, 1800);
+  // === السوشيال ميديا في الفوتر (من settings.js) ===
+  const ICONS = {"instagram": "M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077", "x": "M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z", "tiktok": "M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z", "snapchat": "M12.206.793c.99 0 4.347.276 5.93 3.821.529 1.193.403 3.219.299 4.847l-.003.06c-.012.18-.022.345-.03.51.075.045.203.09.401.09.3-.016.659-.12 1.033-.301.165-.088.344-.104.464-.104.182 0 .359.029.509.09.45.149.734.479.734.838.015.449-.39.839-1.213 1.168-.089.029-.209.075-.344.119-.45.135-1.139.36-1.333.81-.09.224-.061.524.12.868l.015.015c.06.136 1.526 3.475 4.791 4.014.255.044.435.27.42.509 0 .075-.015.149-.045.225-.24.569-1.273.988-3.146 1.271-.059.091-.12.375-.164.57-.029.179-.074.36-.134.553-.076.271-.27.405-.555.405h-.03c-.135 0-.313-.031-.538-.074-.36-.075-.765-.135-1.273-.135-.3 0-.599.015-.913.074-.6.104-1.123.464-1.723.884-.853.599-1.826 1.288-3.294 1.288-.06 0-.119-.015-.18-.015h-.149c-1.468 0-2.427-.675-3.279-1.288-.599-.42-1.107-.779-1.707-.884-.314-.045-.629-.074-.928-.074-.54 0-.958.089-1.272.149-.211.043-.391.074-.54.074-.374 0-.523-.224-.583-.42-.061-.192-.09-.389-.135-.567-.046-.181-.105-.494-.166-.57-1.918-.222-2.95-.642-3.189-1.226-.031-.063-.052-.15-.055-.225-.015-.243.165-.465.42-.509 3.264-.54 4.73-3.879 4.791-4.02l.016-.029c.18-.345.224-.645.119-.869-.195-.434-.884-.658-1.332-.809-.121-.029-.24-.074-.346-.119-1.107-.435-1.257-.93-1.197-1.273.09-.479.674-.793 1.168-.793.146 0 .27.029.383.074.42.194.789.3 1.104.3.234 0 .384-.06.465-.105l-.046-.569c-.098-1.626-.225-3.651.307-4.837C7.392 1.077 10.739.807 11.727.807l.419-.015h.06z", "facebook": "M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z", "youtube": "M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z", "googlemaps": "M19.527 4.799c1.212 2.608.937 5.678-.405 8.173-1.101 2.047-2.744 3.74-4.098 5.614-.619.858-1.244 1.75-1.669 2.727-.141.325-.263.658-.383.992-.121.333-.224.673-.34 1.008-.109.314-.236.684-.627.687h-.007c-.466-.001-.579-.53-.695-.887-.284-.874-.581-1.713-1.019-2.525-.51-.944-1.145-1.817-1.79-2.671L19.527 4.799zM8.545 7.705l-3.959 4.707c.724 1.54 1.821 2.863 2.871 4.18.247.31.494.622.737.936l4.984-5.925-.029.01c-1.741.601-3.691-.291-4.392-1.987a3.377 3.377 0 0 1-.209-.716c-.063-.437-.077-.761-.004-1.198l.001-.007zM5.492 3.149l-.003.004c-1.947 2.466-2.281 5.88-1.117 8.77l4.785-5.689-.058-.05-3.607-3.035zM14.661.436l-3.838 4.563a.295.295 0 0 1 .027-.01c1.6-.551 3.403.15 4.22 1.626.176.319.323.683.377 1.045.068.446.085.773.012 1.22l-.003.016 3.836-4.561A8.382 8.382 0 0 0 14.67.439l-.009-.003zM9.466 5.868L14.162.285l-.047-.012A8.31 8.31 0 0 0 11.986 0a8.439 8.439 0 0 0-6.169 2.766l-.016.018 3.665 3.084z"};
+  const NAMES = {"instagram": "إنستجرام", "x": "إكس (تويتر)", "tiktok": "تيك توك", "snapchat": "سناب شات", "facebook": "فيسبوك", "youtube": "يوتيوب", "googlemaps": "موقعنا على خرائط جوجل"};
+  const cmsG = (window.__CMS_DATA__ && window.__CMS_DATA__.globals) || {};
+  const social = Object.assign({}, window.SITE_SOCIAL || {}, cmsG.social || {});
+  const box = $('#footerSocial');
+  if (box) {
+    Object.keys(ICONS).forEach((k) => {
+      const url = String(social[k] || '').trim();
+      if (!/^https:\/\//.test(url)) return;
+      const a = document.createElement('a');
+      a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('aria-label', NAMES[k]); a.title = NAMES[k];
+      a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + ICONS[k] + '"/></svg>';
+      box.appendChild(a);
     });
+    box.hidden = !box.children.length;
+  }
 
-    // Fallback: hide preloader after 3 seconds max
-    setTimeout(() => {
-        preloader.classList.add('hidden');
-    }, 3000);
+  // === القائمة ===
+  const navbar = $('#navbar'), toggle = $('#navToggle'), links = $('#navLinks');
+  const solid = navbar && navbar.classList.contains('solid');
+  const onScroll = () => { if (navbar && !solid) navbar.classList.toggle('scrolled', scrollY > 50); };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  const setMenu = (open) => {
+    if (!toggle) return;
+    toggle.classList.toggle('active', open); links.classList.toggle('active', open);
+    toggle.setAttribute('aria-expanded', String(open)); toggle.setAttribute('aria-label', open ? 'إغلاق القائمة' : 'فتح القائمة');
+  };
+  if (toggle) {
+    toggle.addEventListener('click', (e) => { e.stopPropagation(); setMenu(!links.classList.contains('active')); });
+    $$('.nav-link').forEach((l) => l.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('click', (e) => { if (!links.contains(e.target)) setMenu(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+  }
 
-    // === Navigation ===
-    const navbar = document.getElementById('navbar');
-    const navToggle = document.getElementById('navToggle');
-    const navLinks = document.getElementById('navLinks');
-    const allNavLinks = document.querySelectorAll('.nav-link');
+  // === الرئيسية: تمييز القسم الحالي ===
+  const homeLinks = $$('.nav-link[href^="/#"]');
+  if (homeLinks.length && $('#hero')) {
+    const secs = homeLinks.map((l) => $(l.getAttribute('href').slice(1))).filter(Boolean);
+    addEventListener('scroll', () => {
+      const y = scrollY + 120; let cur = null;
+      secs.forEach((s) => { if (y >= s.offsetTop && y < s.offsetTop + s.offsetHeight) cur = s.id; });
+      $$('.nav-link').forEach((l) => {
+        const h = l.getAttribute('href');
+        l.classList.toggle('active', cur ? h === '/#' + cur : h === '/');
+      });
+    }, { passive: true });
+    // روابط /#قسم داخل الرئيسية تنزل بنعومة بدل إعادة تحميل الصفحة
+    $$('a[href^="/#"]').forEach((a) => a.addEventListener('click', (e) => {
+      const t = $(a.getAttribute('href').slice(1)); if (!t) return;
+      e.preventDefault(); scrollTo({ top: t.offsetTop - 80, behavior: reduce ? 'auto' : 'smooth' });
+      history.replaceState(null, '', a.getAttribute('href'));
+    }));
+  }
+  $$('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
+    const t = a.getAttribute('href').length > 1 && $(a.getAttribute('href')); if (!t) return;
+    e.preventDefault(); scrollTo({ top: t.offsetTop - 80, behavior: reduce ? 'auto' : 'smooth' });
+  }));
 
-    // Scroll effect
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 50) {
-            navbar.classList.add('scrolled');
-        } else {
-            navbar.classList.remove('scrolled');
-        }
-    });
-
-    // Mobile toggle
-    navToggle.addEventListener('click', () => {
-        navToggle.classList.toggle('active');
-        navLinks.classList.toggle('active');
-    });
-
-    // Close mobile nav on link click
-    allNavLinks.forEach(link => {
-        link.addEventListener('click', () => {
-            navToggle.classList.remove('active');
-            navLinks.classList.remove('active');
-        });
-    });
-
-    // Active nav link on scroll
-    const sections = document.querySelectorAll('section[id]');
-    window.addEventListener('scroll', () => {
-        const scrollY = window.scrollY + 100;
-        sections.forEach(section => {
-            const sectionTop = section.offsetTop;
-            const sectionHeight = section.offsetHeight;
-            const sectionId = section.getAttribute('id');
-
-            if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
-                allNavLinks.forEach(link => {
-                    link.classList.remove('active');
-                    if (link.getAttribute('href') === `#${sectionId}`) {
-                        link.classList.add('active');
-                    }
-                });
-            }
-        });
-    });
-
-    // === Hero Background Slider ===
-    const slides = document.querySelectorAll('.hero-slide');
-    let currentSlide = 0;
-
-    function nextSlide() {
-        slides[currentSlide].classList.remove('active');
-        currentSlide = (currentSlide + 1) % slides.length;
-        slides[currentSlide].classList.add('active');
+  // === صور الواجهة تتبدل ===
+  const slides = $$('.hero-slide');
+  if (slides.length > 1 && !reduce) {
+    let i = 0;
+    setInterval(() => { slides[i].classList.remove('active'); i = (i + 1) % slides.length; slides[i].classList.add('active'); }, 6000);
+  }
+  const particles = $('#heroParticles');
+  if (particles && !reduce) {
+    for (let i = 0; i < 20; i++) {
+      const p = document.createElement('div'); const s = Math.random() * 4 + 2;
+      p.className = 'particle'; p.style.width = p.style.height = s + 'px'; p.style.left = Math.random() * 100 + '%';
+      p.style.animationDuration = (Math.random() * 10 + 10) + 's'; p.style.animationDelay = (Math.random() * 10) + 's';
+      particles.appendChild(p);
     }
+  }
 
-    setInterval(nextSlide, 6000);
-
-    // === Hero Particles ===
-    const particlesContainer = document.getElementById('heroParticles');
-    function createParticles() {
-        for (let i = 0; i < 20; i++) {
-            const particle = document.createElement('div');
-            particle.classList.add('particle');
-            const size = Math.random() * 4 + 2;
-            particle.style.width = size + 'px';
-            particle.style.height = size + 'px';
-            particle.style.left = Math.random() * 100 + '%';
-            particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
-            particle.style.animationDelay = (Math.random() * 10) + 's';
-            particlesContainer.appendChild(particle);
-        }
-    }
-    createParticles();
-
-    // === Counter Animation ===
-    const counters = document.querySelectorAll('.stat-number');
-    let countersAnimated = false;
-
-    function animateCounters() {
-        if (countersAnimated) return;
-        const heroSection = document.getElementById('hero');
-        const rect = heroSection.getBoundingClientRect();
-        if (rect.top < window.innerHeight && rect.bottom > 0) {
-            countersAnimated = true;
-            counters.forEach(counter => {
-                const target = parseInt(counter.getAttribute('data-count'));
-                const duration = 2000;
-                const increment = target / (duration / 16);
-                let current = 0;
-
-                const timer = setInterval(() => {
-                    current += increment;
-                    if (current >= target) {
-                        counter.textContent = target;
-                        clearInterval(timer);
-                    } else {
-                        counter.textContent = Math.floor(current);
-                    }
-                }, 16);
-            });
-        }
-    }
-
-    window.addEventListener('scroll', animateCounters);
-    animateCounters(); // Check on load
-
-    // === Scroll Reveal ===
-    function addRevealClasses() {
-        const revealElements = document.querySelectorAll(
-            '.service-card, .fleet-card, .gallery-item, .about-feature, .rental-card, .contact-method, .section-header'
-        );
-        revealElements.forEach(el => {
-            el.classList.add('reveal');
-        });
-    }
-    addRevealClasses();
-
-    function handleReveal() {
-        const reveals = document.querySelectorAll('.reveal');
-        reveals.forEach((el, index) => {
-            const rect = el.getBoundingClientRect();
-            const windowHeight = window.innerHeight;
-            if (rect.top < windowHeight - 50) {
-                setTimeout(() => {
-                    el.classList.add('visible');
-                }, index % 4 * 100); // Stagger effect
-            }
-        });
-    }
-
-    window.addEventListener('scroll', handleReveal);
-    handleReveal(); // Check on load
-
-    // === Gallery Lightbox ===
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImg = document.getElementById('lightboxImg');
-    const lightboxClose = document.getElementById('lightboxClose');
-    const lightboxPrev = document.getElementById('lightboxPrev');
-    const lightboxNext = document.getElementById('lightboxNext');
-    const galleryItems = document.querySelectorAll('.gallery-item');
-    let currentImageIndex = 0;
-    const galleryImages = [];
-
-    galleryItems.forEach((item, index) => {
-        const img = item.querySelector('img');
-        galleryImages.push(img.src);
-
-        item.addEventListener('click', () => {
-            currentImageIndex = index;
-            lightboxImg.src = galleryImages[currentImageIndex];
-            lightbox.classList.add('active');
-            document.body.style.overflow = 'hidden';
-        });
+  // === العدادات ===
+  const counters = $$('.stat-number');
+  if (counters.length) {
+    const run = () => counters.forEach((c) => {
+      const target = parseInt(c.dataset.count, 10); if (reduce) { c.textContent = target; return; }
+      const t0 = performance.now();
+      const step = (t) => { const k = Math.min(1, (t - t0) / 2000); c.textContent = Math.floor(target * k); if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
     });
+    if ('IntersectionObserver' in window) {
+      const ob = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { ob.disconnect(); run(); } });
+      ob.observe(counters[0]);
+    } else run();
+  }
 
-    lightboxClose.addEventListener('click', closeLightbox);
-    lightbox.addEventListener('click', (e) => {
-        if (e.target === lightbox) closeLightbox();
+  // === الظهور عند التمرير ===
+  const rev = $$('.service-card, .fleet-card, .gallery-item, .about-feature, .rental-card, .contact-method, .section-header, .link-card, .area-card');
+  if ('IntersectionObserver' in window && !reduce) {
+    rev.forEach((el) => el.classList.add('reveal'));
+    const ob = new IntersectionObserver((es) => es.forEach((e, n) => {
+      if (!e.isIntersecting) return;
+      setTimeout(() => e.target.classList.add('visible'), (n % 4) * 90); ob.unobserve(e.target);
+    }), { rootMargin: '0px 0px -40px 0px' });
+    rev.forEach((el) => ob.observe(el));
+  }
+
+  // === معرض الصور ===
+  const lb = $('#lightbox'), lbImg = $('#lightboxImg'), items = $$('.gallery-item');
+  if (lb && items.length) {
+    const srcs = items.map((it) => { const im = $('img', it); return [im.dataset.full || im.currentSrc || im.src, im.alt]; });
+    let cur = 0, last = null;
+    const show = (i) => { cur = (i + srcs.length) % srcs.length; lbImg.src = srcs[cur][0]; lbImg.alt = srcs[cur][1]; };
+    const open = (i) => { last = document.activeElement; show(i); lb.classList.add('active'); document.body.style.overflow = 'hidden'; $('#lightboxClose').focus(); };
+    const close = () => { lb.classList.remove('active'); document.body.style.overflow = ''; if (last) last.focus(); };
+    items.forEach((it, i) => {
+      it.tabIndex = 0; it.setAttribute('role', 'button'); it.setAttribute('aria-label', 'تكبير الصورة: ' + srcs[i][1]);
+      it.addEventListener('click', () => open(i));
+      it.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i); } });
     });
-
-    function closeLightbox() {
-        lightbox.classList.remove('active');
-        document.body.style.overflow = '';
-    }
-
-    lightboxPrev.addEventListener('click', (e) => {
-        e.stopPropagation();
-        currentImageIndex = (currentImageIndex - 1 + galleryImages.length) % galleryImages.length;
-        lightboxImg.src = galleryImages[currentImageIndex];
-    });
-
-    lightboxNext.addEventListener('click', (e) => {
-        e.stopPropagation();
-        currentImageIndex = (currentImageIndex + 1) % galleryImages.length;
-        lightboxImg.src = galleryImages[currentImageIndex];
-    });
-
-    // Keyboard navigation
+    $('#lightboxClose').addEventListener('click', close);
+    lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
+    $('#lightboxPrev').addEventListener('click', (e) => { e.stopPropagation(); show(cur - 1); });
+    $('#lightboxNext').addEventListener('click', (e) => { e.stopPropagation(); show(cur + 1); });
     document.addEventListener('keydown', (e) => {
-        if (!lightbox.classList.contains('active')) return;
-        if (e.key === 'Escape') closeLightbox();
-        if (e.key === 'ArrowLeft') {
-            currentImageIndex = (currentImageIndex + 1) % galleryImages.length;
-            lightboxImg.src = galleryImages[currentImageIndex];
-        }
-        if (e.key === 'ArrowRight') {
-            currentImageIndex = (currentImageIndex - 1 + galleryImages.length) % galleryImages.length;
-            lightboxImg.src = galleryImages[currentImageIndex];
-        }
+      if (!lb.classList.contains('active')) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowLeft') show(cur + 1);
+      if (e.key === 'ArrowRight') show(cur - 1);
     });
+  }
 
-    // === Contact Form - WhatsApp ===
-    const contactForm = document.getElementById('contactForm');
-    contactForm.addEventListener('submit', (e) => {
-        e.preventDefault();
+  // === نموذج الطلب عبر واتساب ===
+  const form = $('#contactForm');
+  if (form) form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const v = (id) => ($('#' + id) || {}).value || '';
+    const txt = (id) => { const s = $('#' + id); return s && s.value ? s.options[s.selectedIndex].text : ''; };
+    let m = 'مرحبًا، أنا ' + v('name') + '\nرقم الجوال: ' + v('phone') + '\nالخدمة المطلوبة: ' + txt('service');
+    if (txt('rental-type')) m += '\nنوع التأجير: ' + txt('rental-type');
+    if (v('message')) m += '\nتفاصيل إضافية: ' + v('message');
+    if (typeof window.gtag === 'function') window.gtag('event', 'whatsapp_form', { service: txt('service') });
+    const ph = String(cmsG.phone || '0532309491').replace(/\D/g, '');
+    const waN = ph.startsWith('966') ? ph : ph.startsWith('05') ? '966' + ph.slice(1) : ph.startsWith('5') ? '966' + ph : '966532309491';
+    window.open('https://wa.me/' + waN + '?text=' + encodeURIComponent(m), '_blank', 'noopener');
+  });
 
-        const name = document.getElementById('name').value;
-        const phone = document.getElementById('phone').value;
-        const service = document.getElementById('service');
-        const serviceText = service.options[service.selectedIndex].text;
-        const rentalType = document.getElementById('rental-type');
-        const rentalTypeText = rentalType.options[rentalType.selectedIndex]?.text || '';
-        const message = document.getElementById('message').value;
-
-        let whatsappMsg = `مرحباً، أنا ${name}%0A`;
-        whatsappMsg += `رقم الجوال: ${phone}%0A`;
-        whatsappMsg += `الخدمة المطلوبة: ${serviceText}%0A`;
-        if (rentalTypeText && rentalTypeText !== 'اختر نوع التأجير') {
-            whatsappMsg += `نوع التأجير: ${rentalTypeText}%0A`;
-        }
-        if (message) {
-            whatsappMsg += `تفاصيل إضافية: ${message}`;
-        }
-
-        window.open(`https://wa.me/966532309491?text=${whatsappMsg}`, '_blank');
-    });
-
-    // === Smooth Scroll ===
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
-            if (target) {
-                const offset = 80;
-                const position = target.offsetTop - offset;
-                window.scrollTo({
-                    top: position,
-                    behavior: 'smooth'
-                });
-            }
-        });
-    });
-
-    // === Service Cards hover sound effect (visual only) ===
-    const serviceCards = document.querySelectorAll('.service-card');
-    serviceCards.forEach(card => {
-        card.addEventListener('mouseenter', () => {
-            card.style.transition = 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)';
-        });
-    });
-
-    // === Close mobile nav when clicking outside ===
-    document.addEventListener('click', (e) => {
-        if (!navLinks.contains(e.target) && !navToggle.contains(e.target)) {
-            navToggle.classList.remove('active');
-            navLinks.classList.remove('active');
-        }
-    });
-});
+  // قياس ضغطات الاتصال والواتساب في جوجل (لو التاج شغال)
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a[href^="tel:"], a[href*="wa.me/"]');
+    if (a && window.dataLayer) window.dataLayer.push({ event: a.href.startsWith('tel:') ? 'click_call' : 'click_whatsapp', page_path: location.pathname });
+  });
+})();
